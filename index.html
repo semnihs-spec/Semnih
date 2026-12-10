@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELAJAR PELUANG – MPI Matematika Kelas XII</title>
+<style>
+:root{--b:#1e4fd8;--bd:#12318a;--bl:#e8efff;--p:#7c3aed;--pl:#f1eaff;--t:#1b2447;--ok:#15803d;--no:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--t);background:#f5f8ff;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,var(--bd),var(--b) 70%,var(--p));color:#fff;padding:10px 14px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-weight:800;letter-spacing:.5px}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+nav button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer}
+nav button.on{background:#fff;color:var(--b);font-weight:700}
+.bar{height:7px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .5s}
+.pl{font-size:12px;margin-top:3px;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:18px 14px 90px}
+.pg{display:none;animation:in .4s}.pg.on{display:block}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,h3{color:var(--bd);line-height:1.25}h2{border-left:6px solid var(--p);padding-left:10px}
+.card{background:#fff;border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 14px rgba(30,79,216,.1)}
+.hero{text-align:center;background:linear-gradient(140deg,var(--bd),var(--b) 60%,var(--p));color:#fff;border-radius:22px;padding:34px 16px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:clamp(30px,7vw,52px);margin:8px 0}
+.fl{display:flex;justify-content:center;gap:18px;font-size:46px;flex-wrap:wrap}
+.fl span{animation:fl 3s ease-in-out infinite}.fl span:nth-child(2){animation-delay:.5s}.fl span:nth-child(3){animation-delay:1s}.fl span:nth-child(4){animation-delay:1.5s}
+@keyframes fl{50%{transform:translateY(-12px) rotate(8deg)}}
+.btn{background:var(--b);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-size:15px;cursor:pointer;font-weight:600;transition:.2s}
+.btn:hover{background:var(--bd);transform:translateY(-1px)}.btn.p{background:var(--p)}.btn.w{background:#fff;color:var(--b)}.btn.g{background:#e3e8f7;color:var(--bd)}
+.nv{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -3px 14px rgba(0,0,0,.1);display:flex;justify-content:space-between;padding:10px 14px;z-index:5}
+.f{background:var(--bl);border-radius:10px;padding:9px 13px;margin:8px 0;font-weight:600;color:var(--bd);overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{border:1px solid #c6d3f7;background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;color:var(--bd)}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.sol{display:none;background:var(--pl);border-radius:10px;padding:10px 14px;margin-top:8px}.sol.on{display:block}
+.q{border:2px solid #e1e8fb;border-radius:14px;padding:12px 14px;margin:12px 0;background:#fff}
+.o{display:block;padding:8px 11px;margin:6px 0;border:1.5px solid #d3dcf5;border-radius:9px;cursor:pointer}
+.o:hover{background:var(--bl)}.o.ok{background:#dcfce7;border-color:var(--ok)}.o.no{background:#fee2e2;border-color:var(--no)}
+.pb{display:none;margin-top:6px;padding:8px 12px;border-radius:9px;background:var(--pl);font-size:14px}
+textarea{width:100%;min-height:90px;border:1.5px solid #c6d3f7;border-radius:10px;padding:9px;font:inherit}
+.score{font-size:64px;font-weight:800;color:var(--p);text-align:center}
+.dice{font-size:60px;text-align:center;min-height:70px}.rl{animation:rl .5s}@keyframes rl{to{transform:rotate(360deg)}}
+ul{padding-left:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd6f5;padding:5px 8px;text-align:center}th{background:var(--bl)}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700}
+.tbar{height:10px;background:#e1e8fb;border-radius:9px;overflow:hidden;margin:8px 0}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--p),var(--b))}
+.sh{animation:sh .4s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pop{animation:pp .4s}@keyframes pp{50%{transform:scale(1.05)}}
+#gq{margin:4px 0 10px}#go_ .o{font-size:17px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){nav{margin-left:0}.logo{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">🎲 BELAJAR PELUANG</div><nav id="nav"></nav></div>
+ <div class="bar"><i id="pr"></i></div><div class="pl" id="pt"></div>
+</header>
+<main>
+
+<!-- 1 PEMBUKA -->
+<section class="pg" id="p0">
+ <div class="hero"><div class="fl"><span>🎲</span><span>🪙</span><span>🃏</span><span>⚽</span></div>
+ <h1>BELAJAR PELUANG</h1><p>Media Pembelajaran Interaktif Matematika<br>SMA/MA Kelas XII</p>
+ <button class="btn w" onclick="go(1)">Mulai Belajar ▶</button> <button class="btn w" onclick="go(10)" style="color:var(--p)">🎮 Main Game</button></div>
+ <div class="card"><h3>Apa yang akan kamu pelajari?</h3><p>Ruang sampel, peluang kejadian, komplemen, gabungan, kejadian saling lepas dan saling bebas, serta frekuensi harapan, lengkap dengan contoh soal, latihan otomatis, dan refleksi.</p></div>
+</section>
+
+<!-- 2 PETUNJUK -->
+<section class="pg" id="p1">
+ <h2>Petunjuk Penggunaan</h2>
+ <div class="card"><ul>
+ <li>Gunakan tombol <b>Sebelumnya / Berikutnya</b> di bagian bawah atau menu di bagian atas untuk berpindah halaman.</li>
+ <li>Bar di bagian atas menunjukkan <b>progress belajar</b> (halaman yang sudah kamu buka).</li>
+ <li>Di halaman Materi, pilih topik melalui tombol topik, lalu coba simulasi lempar dadu dan koin.</li>
+ <li>Di Contoh Soal, tekan <b>Lihat Pembahasan</b> setelah mencoba sendiri.</li>
+ <li>Di Latihan Pilihan Ganda, pilih jawaban lalu tekan <b>Kumpulkan</b>. Skor, jawaban benar, dan pembahasan muncul otomatis.</li>
+ <li>Di Latihan Essay, tulis jawabanmu, lalu buka kunci jawaban untuk memeriksa.</li>
+ <li>Akhiri dengan Evaluasi dan Refleksi. Media ini bisa dipakai di HP maupun laptop.</li></ul></div>
+</section>
+
+<!-- 3 TUJUAN -->
+<section class="pg" id="p2">
+ <h2>Tujuan Pembelajaran</h2>
+ <div class="card"><p>Setelah belajar dengan media ini, kamu mampu:</p><ol>
+ <li>Memahami pengertian peluang.</li><li>Menentukan ruang sampel dan titik sampel.</li><li>Menghitung peluang suatu kejadian.</li><li>Menentukan peluang komplemen.</li><li>Menghitung peluang gabungan.</li><li>Memahami kejadian saling lepas dan saling bebas.</li><li>Menghitung frekuensi harapan.</li></ol></div>
+</section>
+
+<!-- 4 MATERI -->
+<section class="pg" id="p3">
+ <h2>Materi Pembelajaran</h2>
+ <div class="tabs" id="mt"></div>
+ <div class="card" id="mc"></div>
+ <div class="card"><h3>🎮 Simulasi Percobaan</h3>
+  <div class="dice" id="sim">🎲 🪙</div>
+  <p style="text-align:center"><button class="btn" onclick="rollD()">Lempar Dadu</button> <button class="btn p" onclick="flipC()">Lempar Koin</button></p>
+  <p id="simt" style="text-align:center;font-size:14px">Frekuensi hasil akan dihitung di sini. Makin banyak percobaan, frekuensi relatif makin mendekati peluang teoretis.</p></div>
+</section>
+
+<!-- 5 CONTOH -->
+<section class="pg" id="p4">
+ <h2>Contoh Soal dan Pembahasan</h2><div id="ex"></div>
+</section>
+
+<!-- 6 PG -->
+<section class="pg" id="p5">
+ <h2>Latihan Pilihan Ganda</h2><p>Pilih satu jawaban untuk setiap soal (10 soal).</p>
+ <div id="mcq"></div>
+ <div class="card" style="text-align:center"><button class="btn" id="sub" onclick="submitQ()">Kumpulkan Jawaban</button> <button class="btn g" onclick="resetQ()">🔄 Ulangi Latihan</button><div id="res"></div></div>
+</section>
+
+<!-- 7 ESSAY -->
+<section class="pg" id="p6">
+ <h2>Latihan Essay</h2><p>Kerjakan di buku atau ketik di kolom, lalu bandingkan dengan kunci jawaban.</p><div id="es"></div>
+</section>
+
+<!-- 8 EVALUASI -->
+<section class="pg" id="p7">
+ <h2>Evaluasi Hasil Belajar</h2>
+ <div class="card" style="text-align:center"><div class="score" id="ev">–</div><p id="evt">Kerjakan latihan pilihan ganda terlebih dahulu.</p>
+ <p>Benar: <b id="evb">0</b> &nbsp; Salah: <b id="evs">0</b> &nbsp; Halaman dipelajari: <b id="evp">0</b>/10</p>
+ <button class="btn" onclick="go(5)">Ke Latihan</button> <button class="btn g" onclick="resetQ();go(5)">🔄 Ulangi Latihan</button></div>
+ <div class="card"><h3>Kriteria</h3><table><tr><th>Skor</th><th>Kategori</th></tr><tr><td>85–100</td><td>Sangat Baik</td></tr><tr><td>70–84</td><td>Baik</td></tr><tr><td>55–69</td><td>Cukup, ulangi materi yang sulit</td></tr><tr><td>&lt; 55</td><td>Perlu belajar ulang</td></tr></table></div>
+</section>
+
+<!-- 9 REFLEKSI -->
+<section class="pg" id="p8">
+ <h2>Refleksi Pembelajaran</h2>
+ <div class="card"><label><b>1. Hal baru yang saya pelajari tentang peluang:</b></label><textarea id="r1"></textarea></div>
+ <div class="card"><label><b>2. Bagian yang masih sulit saya pahami:</b></label><textarea id="r2"></textarea></div>
+ <div class="card"><label><b>3. Rencana saya agar lebih paham:</b></label><textarea id="r3"></textarea></div>
+ <div class="card"><b>Tingkat pemahaman saya:</b><br>
+  <label><input type="radio" name="lv" value="Sangat paham"> Sangat paham</label> &nbsp;
+  <label><input type="radio" name="lv" value="Cukup paham"> Cukup paham</label> &nbsp;
+  <label><input type="radio" name="lv" value="Perlu belajar lagi"> Perlu belajar lagi</label><br><br>
+  <button class="btn p" onclick="saveR()">Simpan Refleksi</button> <span id="rs"></span></div>
+</section>
+
+<!-- 10 PENUTUP -->
+<section class="pg" id="p9">
+ <div class="hero"><div class="fl"><span>🎲</span><span>🪙</span><span>🃏</span><span>⚽</span></div>
+ <h1>Terima Kasih!</h1><p>Kamu telah menyelesaikan media <b>BELAJAR PELUANG</b>.<br>Peluang bukan soal keberuntungan, tetapi soal menghitung kemungkinan dengan tepat.</p>
+ <button class="btn w" onclick="go(0)">Kembali ke Awal</button> <button class="btn w" onclick="go(10)" style="color:var(--p)">🎮 Main Game</button></div>
+ <div class="card" id="fin"></div>
+</section>
+<!-- GAME -->
+<section class="pg" id="p10">
+ <h2>🎮 Arena Peluang</h2>
+ <div class="card" id="gs" style="text-align:center"><div class="fl"><span>🎲</span><span>🪙</span><span>🃏</span><span>⚽</span></div>
+  <p>Jawab 10 soal acak secepat mungkin! Kamu punya <b>3 nyawa ❤️</b>, waktu <b>20 detik</b> per soal, bonus kombo 🔥 untuk jawaban benar beruntun, dan 1 bantuan <b>50:50</b>. Soal selalu berbeda setiap main.</p>
+  <p>Rekor tertinggi: <b id="hs">0</b></p><button class="btn p" onclick="gStart()">Mulai Game ▶</button></div>
+ <div class="card" id="gp" style="display:none">
+  <div class="hud"><span id="gl"></span><span id="gc"></span><span id="gk"></span><span id="gr"></span></div>
+  <div class="tbar"><i id="gt"></i></div>
+  <div class="dice" id="ge"></div><h3 id="gq"></h3><div id="go_"></div><div class="pb" id="gf"></div>
+  <p><button class="btn g" id="g5" onclick="g50()">✂️ 50:50</button> <button class="btn" id="gn" style="display:none" onclick="gNext()">Lanjut ▶</button></p></div>
+ <div class="card" id="gz" style="display:none;text-align:center"></div>
+</section>
+</main>
+<div class="nv"><button class="btn g" id="pv" onclick="go(cur-1)">◀ Sebelumnya</button><button class="btn" id="nx" onclick="go(cur+1)">Berikutnya ▶</button></div>
+
+<script>
+const names=["Pembuka","Petunjuk","Tujuan","Materi","Contoh","PG","Essay","Evaluasi","Refleksi","Penutup","🎮 Game"];
+let cur=0,seen=new Set(),ans={},done=false,sc=null,refl="";
+const nav=document.getElementById("nav");
+names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){if(i<0||i>10)return;cur=i;if(i<10)seen.add(i);gReset();
+ document.querySelectorAll(".pg").forEach((p,k)=>p.classList.toggle("on",k===i));
+ [...nav.children].forEach((b,k)=>b.classList.toggle("on",k===i));
+ document.getElementById("pr").style.width=seen.size*10+"%";
+ document.getElementById("pt").textContent="Progress belajar: "+seen.size+" dari 10 halaman ("+seen.size*10+"%)";
+ pv.style.visibility=i?"visible":"hidden";nx.style.visibility=i<9?"visible":"hidden";
+ if(i===7)evalu();if(i===9)fin();scrollTo({top:0,behavior:"smooth"})}
+
+/* MATERI */
+const M=[
+["Pengertian",`<h3>🎯 Pengertian Peluang</h3><p><b>Percobaan</b> adalah kegiatan yang hasilnya tidak pasti, misalnya melempar dadu, koin, atau mengambil kartu. <b>Peluang</b> (probabilitas) adalah ukuran seberapa mungkin suatu kejadian terjadi, dinyatakan dengan bilangan dari 0 sampai 1.</p><div class="f">0 ≤ P(A) ≤ 1</div><ul><li>P(A) = 0 → kejadian mustahil (dadu muncul mata 7).</li><li>P(A) = 1 → kejadian pasti (dadu muncul mata ≤ 6).</li><li>Makin besar P(A), makin mungkin A terjadi.</li></ul><p><b>Penerapan:</b> prakiraan cuaca, kontrol kualitas pabrik, asuransi, dan permainan.</p>`],
+["Ruang Sampel",`<h3>🧩 Ruang Sampel dan Titik Sampel</h3><p><b>Ruang sampel (S)</b> adalah himpunan semua hasil yang mungkin dari suatu percobaan. <b>Titik sampel</b> adalah setiap anggota ruang sampel. <b>Kejadian (A)</b> adalah himpunan bagian dari S.</p><div class="f">n(S) = banyak titik sampel</div><table><tr><th>Percobaan</th><th>Ruang sampel</th><th>n(S)</th></tr><tr><td>1 koin</td><td>{A, G}</td><td>2</td></tr><tr><td>1 dadu</td><td>{1,2,3,4,5,6}</td><td>6</td></tr><tr><td>2 koin</td><td>{AA,AG,GA,GG}</td><td>4</td></tr><tr><td>2 dadu</td><td>6 × 6</td><td>36</td></tr><tr><td>1 kartu bridge</td><td>52 kartu</td><td>52</td></tr></table><p><b>Aturan:</b> n koin → 2ⁿ titik; n dadu → 6ⁿ titik. Ambil r dari n sekaligus → n(S) = C(n,r).</p>`],
+["Peluang Kejadian",`<h3>🧮 Peluang Suatu Kejadian</h3><div class="f">P(A) = n(A) / n(S)</div><p><b>Keterangan:</b> P(A) = peluang kejadian A; n(A) = banyak titik sampel pada A; n(S) = banyak seluruh titik sampel.</p><p><b>Langkah penyelesaian:</b></p><ol><li>Tentukan ruang sampel S dan n(S).</li><li>Tentukan kejadian A dan n(A).</li><li>Hitung P(A) = n(A)/n(S) dan sederhanakan.</li></ol><p><b>Contoh:</b> Satu dadu dilempar, A = mata dadu genap = {2,4,6}. n(A)=3, n(S)=6, maka P(A)=3/6=1/2.</p>`],
+["Komplemen",`<h3>🔄 Peluang Komplemen</h3><p>Komplemen kejadian A (ditulis A′ atau Aᶜ) adalah kejadian A <b>tidak</b> terjadi.</p><div class="f">P(A′) = 1 − P(A) &nbsp;&nbsp; atau &nbsp;&nbsp; P(A) + P(A′) = 1</div><p><b>Kapan dipakai?</b> Saat soal berbunyi "paling sedikit" atau menghitung A′ lebih mudah.</p><p><b>Contoh:</b> Peluang lulus ujian = 0,85. Peluang tidak lulus = 1 − 0,85 = 0,15.</p>`],
+["Peluang Gabungan",`<h3>➕ Peluang Gabungan Dua Kejadian</h3><div class="f">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div><p><b>Keterangan:</b> A ∪ B = A atau B (atau keduanya) terjadi; A ∩ B = A dan B terjadi bersamaan. Pengurangan P(A∩B) dilakukan agar irisan tidak terhitung dua kali.</p><p><b>Contoh:</b> Satu dadu. A = genap {2,4,6}, B = lebih dari 3 {4,5,6}. A∩B = {4,6}. P(A∪B) = 3/6 + 3/6 − 2/6 = 4/6 = 2/3.</p>`],
+["Saling Lepas & Bebas",`<h3>⚖️ Kejadian Saling Lepas dan Saling Bebas</h3><p><b>Saling lepas:</b> A dan B tidak bisa terjadi bersamaan, A ∩ B = ∅.</p><div class="f">P(A ∪ B) = P(A) + P(B)</div><p>Contoh: sekali lempar dadu, "mata 1" dan "mata 6".</p><p><b>Saling bebas:</b> terjadinya A tidak memengaruhi peluang B.</p><div class="f">P(A ∩ B) = P(A) × P(B)</div><p>Contoh: melempar dadu lalu koin. P(mata 6 dan angka) = 1/6 × 1/2 = 1/12.</p><p><b>Perhatian:</b> saling lepas ≠ saling bebas. Dua kejadian yang peluangnya tidak nol dan saling lepas justru <i>tidak</i> saling bebas.</p>`],
+["Frekuensi Harapan",`<h3>📈 Frekuensi Harapan</h3><p>Frekuensi harapan adalah perkiraan banyaknya kejadian A muncul dalam n percobaan.</p><div class="f">Fh(A) = P(A) × n</div><p><b>Keterangan:</b> Fh = frekuensi harapan; P(A) = peluang A; n = banyak percobaan.</p><p><b>Contoh:</b> Dadu dilempar 90 kali. Harapan muncul mata 5 = 1/6 × 90 = 15 kali.</p><p>Frekuensi harapan hanya perkiraan; hasil nyata bisa berbeda, tetapi makin banyak percobaan makin mendekati.</p>`]];
+const mt=document.getElementById("mt");
+M.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m[0];b.onclick=()=>mat(i);mt.appendChild(b)});
+function mat(i){mc.innerHTML=M[i][1]+`<p style="text-align:right">${i<6?`<button class="btn g" onclick="mat(${i+1})">Topik berikutnya ▶</button>`:"✔ Materi selesai"}</p>`;
+ [...mt.children].forEach((b,k)=>b.classList.toggle("on",k===i))}
+const mc=document.getElementById("mc");mat(0);
+let dc={},cc={A:0,G:0},dn=0;
+function rollD(){const r=1+Math.floor(Math.random()*6);dc[r]=(dc[r]||0)+1;dn++;sim.className="dice rl";void sim.offsetWidth;sim.textContent="🎲 muncul "+"⚀⚁⚂⚃⚄⚅"[r-1]+" ("+r+")";
+ simt.innerHTML=`Dadu ${dn}×: `+[1,2,3,4,5,6].map(k=>`${k}=${dc[k]||0}`).join(", ")+` | Frek. relatif mata ${r} = ${((dc[r]/dn)).toFixed(2)} (teoretis 0,17)`}
+function flipC(){const a=Math.random()<.5;a?cc.A++:cc.G++;sim.className="dice rl";void sim.offsetWidth;sim.textContent="🪙 muncul "+(a?"Angka":"Gambar");
+ const n=cc.A+cc.G;simt.innerHTML=`Koin ${n}×: Angka=${cc.A}, Gambar=${cc.G} | Frek. relatif Angka = ${(cc.A/n).toFixed(2)} (teoretis 0,50)`}
+
+/* CONTOH */
+const E=[
+["Dua koin dilempar bersamaan. Tentukan ruang sampel dan peluang muncul tepat satu angka.","<b>Langkah 1:</b> S = {AA, AG, GA, GG}, jadi n(S) = 4 (titik sampel: AA, AG, GA, GG).<br><b>Langkah 2:</b> Tepat satu angka: A = {AG, GA}, n(A) = 2.<br><b>Langkah 3:</b> P(A) = 2/4 = <b>1/2</b>."],
+["Dua dadu dilempar bersamaan. Tentukan peluang jumlah mata dadu 9 atau 10.","n(S) = 36.<br>Jumlah 9: (3,6),(4,5),(5,4),(6,3) → 4. Jumlah 10: (4,6),(5,5),(6,4) → 3.<br>Kedua kejadian saling lepas, maka P = 4/36 + 3/36 = <b>7/36</b>."],
+["Dari satu set kartu bridge (52 kartu) diambil satu kartu. Peluang terambil bukan kartu hati?","P(hati) = 13/52 = 1/4.<br>Komplemen: P(bukan hati) = 1 − 1/4 = <b>3/4</b>."],
+["Peluang Ani lulus tes A adalah 0,8 dan Budi lulus tes B adalah 0,7. Keduanya bebas. Tentukan peluang keduanya lulus, dan frekuensi harapan keduanya lulus dari 50 pasang peserta.","Saling bebas: P(A∩B) = 0,8 × 0,7 = <b>0,56</b>.<br>Fh = 0,56 × 50 = <b>28 pasang</b>."],
+["Kotak berisi 4 bola merah dan 6 bola biru. Diambil 2 bola sekaligus. Peluang keduanya biru?","n(S) = C(10,2) = 45. n(A) = C(6,2) = 15.<br>P = 15/45 = <b>1/3</b>."]];
+ex.innerHTML=E.map((e,i)=>`<div class="card"><b>Contoh ${i+1}.</b> ${e[0]}<br><br><button class="btn g" onclick="this.nextElementSibling.classList.toggle('on')">Lihat Pembahasan</button><div class="sol">${e[1]}</div></div>`).join("");
+
+/* PG */
+const Q=[
+["Dua dadu dilempar bersamaan. Peluang jumlah mata dadu 8 adalah ...",["1/9","5/36","1/6","7/36"],1,"Pasangan jumlah 8: (2,6),(3,5),(4,4),(5,3),(6,2) = 5. n(S)=36. P = 5/36."],
+["Sebuah dadu dilempar sekali. Peluang muncul mata dadu prima adalah ...",["1/3","1/2","2/3","5/6"],1,"Prima: 2, 3, 5 → n(A)=3, n(S)=6. P = 3/6 = 1/2."],
+["Tiga koin dilempar bersamaan. Banyak titik sampel adalah ...",["6","8","9","12"],1,"n(S) = 2³ = 8."],
+["Satu kartu diambil dari 52 kartu bridge. Peluang terambil kartu As adalah ...",["1/52","1/26","1/13","1/4"],2,"Ada 4 As. P = 4/52 = 1/13."],
+["Peluang hari ini hujan adalah 0,35. Peluang hari ini tidak hujan adalah ...",["0,35","0,55","0,65","0,75"],2,"P(A′) = 1 − P(A) = 1 − 0,35 = 0,65."],
+["Sebuah dadu dilempar. A = mata genap, B = mata lebih dari 4. P(A ∪ B) = ...",["1/2","2/3","5/6","1/3"],1,"A={2,4,6}, B={5,6}, A∩B={6}. P = 3/6 + 2/6 − 1/6 = 4/6 = 2/3."],
+["A dan B saling lepas dengan P(A)=2/5 dan P(B)=1/4. Maka P(A ∪ B) = ...",["3/20","1/10","13/20","7/10"],2,"Saling lepas: 2/5 + 1/4 = 8/20 + 5/20 = 13/20."],
+["A dan B saling bebas dengan P(A)=0,4 dan P(B)=0,5. Maka P(A ∩ B) = ...",["0,9","0,2","0,1","0,45"],1,"Saling bebas: 0,4 × 0,5 = 0,2."],
+["Sebuah dadu dilempar 120 kali. Frekuensi harapan muncul mata dadu kurang dari 3 adalah ...",["20","30","40","60"],2,"Mata 1 dan 2 → P = 2/6 = 1/3. Fh = 1/3 × 120 = 40."],
+["Kantong berisi 5 bola merah dan 3 bola putih. Diambil 2 bola sekaligus. Peluang keduanya merah adalah ...",["5/14","5/8","25/64","10/28 + 1"],0,"n(S)=C(8,2)=28, n(A)=C(5,2)=10. P = 10/28 = 5/14."]];
+function drawQ(){mcq.innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<label class="o" id="o${i}_${j}"><input type="radio" name="q${i}" value="${j}" onchange="ans[${i}]=${j}" ${done?"disabled":""}> ${"ABCD"[j]}. ${o}</label>`).join("")+`<div class="pb" id="pb${i}"></div></div>`).join("")}
+function submitQ(){if(done)return;const un=Q.filter((_,i)=>ans[i]===undefined).length;
+ if(un&&!confirm(un+" soal belum dijawab. Tetap kumpulkan?"))return;
+ let s=0;Q.forEach((q,i)=>{const ok=ans[i]===q[2];if(ok)s++;
+  document.getElementById("o"+i+"_"+q[2]).classList.add("ok");
+  if(ans[i]!==undefined&&!ok)document.getElementById("o"+i+"_"+ans[i]).classList.add("no");
+  const p=document.getElementById("pb"+i);p.style.display="block";p.innerHTML=(ok?"✅ Benar. ":"❌ Salah. ")+"Jawaban: <b>"+"ABCD"[q[2]]+"</b>. Pembahasan: "+q[3]});
+ done=true;sc=s;document.querySelectorAll("#mcq input").forEach(x=>x.disabled=true);
+ res.innerHTML=`<div class="score">${s*10}</div><p>Benar ${s} dari 10 soal.</p><button class="btn p" onclick="go(7)">Lihat Evaluasi ▶</button>`;
+ res.scrollIntoView({behavior:"smooth"})}
+function resetQ(){ans={};done=false;sc=null;res.innerHTML="";drawQ()}
+const mcq=document.getElementById("mcq"),res=document.getElementById("res");drawQ();
+
+/* ESSAY */
+const S=[
+["Dua dadu dilempar bersamaan. Tentukan peluang jumlah mata dadu 7 atau 11.","n(S)=36. Jumlah 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6. Jumlah 11: (5,6),(6,5) = 2. Kedua kejadian saling lepas, maka P = 6/36 + 2/36 = 8/36 = <b>2/9</b>."],
+["Sebuah kantong berisi 4 bola merah dan 6 bola putih. Diambil 2 bola sekaligus. Tentukan peluang terambil 1 bola merah dan 1 bola putih.","n(S) = C(10,2) = 45. n(A) = C(4,1) × C(6,1) = 4 × 6 = 24. P = 24/45 = <b>8/15</b>."],
+["Peluang sebuah produk cacat adalah 0,02. Dari 500 produk, tentukan (a) peluang sebuah produk tidak cacat, (b) frekuensi harapan produk cacat.","(a) Komplemen: P(tidak cacat) = 1 − 0,02 = <b>0,98</b>.<br>(b) Fh = 0,02 × 500 = <b>10 produk</b>."]];
+es.innerHTML=S.map((s,i)=>`<div class="card"><b>Soal ${i+1}.</b> ${s[0]}<br><br><textarea placeholder="Tulis jawaban dan langkah penyelesaianmu di sini..."></textarea><br><button class="btn g" onclick="this.nextElementSibling.classList.toggle('on')">🔑 Kunci Jawaban &amp; Pembahasan</button><div class="sol">${s[1]}<br><small>Skor: tiap soal maksimal 10 (ruang sampel 3, rumus 3, perhitungan 3, kesimpulan 1).</small></div></div>`).join("");
+
+/* EVALUASI */
+function evalu(){evp.textContent=seen.size;if(sc===null)return;
+ ev.textContent=sc*10;evb.textContent=sc;evs.textContent=10-sc;
+ evt.textContent=sc>=8.5?"Sangat Baik! Pemahamanmu sangat kuat.":sc>=7?"Baik. Pertahankan dan pelajari lagi bagian yang salah.":sc>=5.5?"Cukup. Ulangi materi yang masih sulit lalu coba lagi.":"Perlu belajar ulang. Buka kembali Materi dan Contoh Soal."}
+function saveR(){refl=[r1.value,r2.value,r3.value].join("|");const l=document.querySelector('input[name=lv]:checked');
+ if(!r1.value.trim()&&!r2.value.trim()&&!r3.value.trim()&&!l){rs.textContent="Isi minimal satu kolom dulu.";return}
+ rs.textContent="✅ Refleksi tersimpan"+(l?" (Pemahaman: "+l.value+")":"")+".";}
+function fin(){fin_();}
+function fin_(){document.getElementById("fin").innerHTML=`<b>Ringkasan belajarmu</b><br>Halaman dipelajari: ${seen.size}/10<br>Skor pilihan ganda: ${sc===null?"belum dikerjakan":sc*10}<br>Refleksi: ${refl?"sudah diisi":"belum diisi"}`}
+/* GAME */
+let tm,g={},AC;
+const gcd=(a,b)=>b?gcd(b,a%b):a,ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),C2=n=>n*(n-1)/2;
+const fr=(a,b)=>{const d=gcd(a,b);a/=d;b/=d;return b==1?""+a:a+"/"+b};
+function beep(f){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator();o.frequency.value=f;o.connect(AC.destination);o.start();o.stop(AC.currentTime+.15)}catch(e){}}
+const GN=[
+()=>{const k=ri(1,4);return{e:"🎲",q:`Sebuah dadu dilempar sekali. Peluang muncul mata dadu lebih dari ${k} adalah ...`,a:fr(6-k,6),w:[fr(k,6),fr(7-k,6),fr(6-k,12)],x:`Mata > ${k} ada ${6-k} dari 6. P = ${fr(6-k,6)}.`}},
+()=>{const t=[["genap",3],["ganjil",3],["prima",3],["kelipatan 3",2],["faktor dari 12",5]],[n,c]=t[ri(0,4)];return{e:"🎲",q:`Sebuah dadu dilempar sekali. Peluang muncul mata dadu ${n} adalah ...`,a:fr(c,6),w:[fr(6-c,6),fr(c,12),fr(1,6)],x:`n(A) = ${c}, n(S) = 6, P = ${fr(c,6)}.`}},
+()=>{const s=ri(3,11),c=s<=7?s-1:13-s;return{e:"🎲🎲",q:`Dua dadu dilempar bersamaan. Peluang jumlah mata dadu ${s} adalah ...`,a:fr(c,36),w:[fr(c+1,36),fr(c,12),fr(c,6)],x:`Ada ${c} pasangan berjumlah ${s} dari 36. P = ${fr(c,36)}.`}},
+()=>{const n=ri(2,4),d=2**n,q=ri(0,1);return{e:"🪙",q:`${n} koin dilempar bersamaan. Peluang ${q?"muncul paling sedikit satu angka":"semuanya muncul angka"} adalah ...`,a:q?fr(d-1,d):fr(1,d),w:[q?fr(1,d):fr(d-1,d),fr(1,n),fr(1,2)],x:q?`Komplemen dari "semua gambar": 1 − 1/${d} = ${fr(d-1,d)}.`:`Tiap koin 1/2 dan saling bebas: (1/2)^${n} = 1/${d}.`}},
+()=>{const t=[["As",4],["kartu hati",13],["kartu merah",26],["King atau Queen",8],["kartu bergambar (J, Q, K)",12]],[n,c]=t[ri(0,4)];return{e:"🃏",q:`Satu kartu diambil dari satu set kartu bridge (52 kartu). Peluang terambil ${n} adalah ...`,a:fr(c,52),w:[fr(c,13),fr(52-c,52),fr(c,26)],x:`Ada ${c} kartu dari 52. P = ${fr(c,52)}.`}},
+()=>{const m=ri(2,7),b=ri(2,7);return{e:"⚽",q:`Kotak berisi ${m} bola merah dan ${b} bola biru. Diambil satu bola. Peluang terambil bola biru adalah ...`,a:fr(b,m+b),w:[fr(m,m+b),fr(b,m),fr(1,2)],x:`P = ${b}/${m+b} = ${fr(b,m+b)}.`}},
+()=>{const m=ri(3,6),b=ri(2,5),n=m+b;return{e:"⚽",q:`Kotak berisi ${m} bola merah dan ${b} bola biru. Diambil 2 bola sekaligus. Peluang keduanya merah adalah ...`,a:fr(C2(m),C2(n)),w:[fr(m*m,n*n),fr(m,n),fr(C2(b),C2(n))],x:`C(${m},2)/C(${n},2) = ${C2(m)}/${C2(n)} = ${fr(C2(m),C2(n))}.`}},
+()=>{const p=ri(2,17)*5;return{e:"☔",q:`Peluang tim kita menang adalah ${p}%. Peluang tim kita tidak menang adalah ...`,a:(100-p)+"%",w:[p+"%",(Math.abs(100-2*p)||5)+"%"],x:`P(A′) = 100% − ${p}% = ${100-p}%.`}},
+()=>{const n=ri(1,6)*60,t=[["mata 6",6],["mata genap",2],["mata kurang dari 3",3]],[nm,d]=t[ri(0,2)];return{e:"📈",q:`Sebuah dadu dilempar ${n} kali. Frekuensi harapan muncul ${nm} adalah ...`,a:""+n/d,w:[n/2,n/3,n/6,n/4].map(String),x:`Fh = P × n = 1/${d==6?6:d==2?2:3} × ${n} = ${n/d}.`}}];
+function opts(q){const s=new Set([q.a]);
+ for(const w of q.w){if(s.size>=4)break;const[p,r]=w.split("/");if(r&&+p>+r)continue;s.add(w)}
+ let t=0;while(s.size<4&&t++<60){s.add(q.a.endsWith("%")?ri(1,19)*5+"%":q.a.includes("/")?fr(ri(1,9),ri(10,40)):""+Math.max(1,+q.a+ri(-4,4)*10))}
+ return[...s].sort(()=>Math.random()-.5)}
+function gReset(){clearInterval(tm);gs.style.display="block";gp.style.display="none";gz.style.display="none";hs.textContent=g.best||0}
+function gStart(){g={r:0,l:3,sc:0,st:0,best:g.best||0,h:false,lock:false};g5.disabled=false;gs.style.display="none";gz.style.display="none";gp.style.display="block";gNext()}
+function hud(){gl.textContent="❤️".repeat(g.l)+"🖤".repeat(3-g.l);gc.textContent="⭐ Skor: "+g.sc;gk.textContent="🔥 Kombo x"+g.st;gr.textContent="Soal "+g.r+"/10"}
+function gNext(){if(g.r>=10||g.l<=0)return gEnd();g.r++;g.cur=GN[ri(0,GN.length-1)]();g.cur.o=opts(g.cur);g.lock=false;g.t=20;
+ ge.textContent=g.cur.e;gq.textContent=g.cur.q;go_.innerHTML=g.cur.o.map((o,i)=>`<div class="o" onclick="gAns(${i})">${"ABCD"[i]}. ${o}</div>`).join("");
+ gf.style.display="none";gn.style.display="none";gt.style.width="100%";hud();
+ clearInterval(tm);tm=setInterval(()=>{g.t-=.1;gt.style.width=Math.max(0,g.t/20*100)+"%";if(g.t<=0)gAns(-1)},100)}
+function gAns(i){if(g.lock)return;g.lock=true;clearInterval(tm);const c=g.cur,ok=i>=0&&c.o[i]===c.a,k=[...go_.children];
+ k.forEach((e,j)=>{if(c.o[j]===c.a)e.classList.add("ok");else if(j===i)e.classList.add("no")});
+ if(ok){g.st++;const p=10+Math.ceil(g.t)+(g.st-1)*2;g.sc+=p;beep(700);k[i].classList.add("pop");gf.innerHTML=`✅ Benar! +${p} poin (waktu + kombo). ${c.x}`}
+ else{g.st=0;g.l--;beep(180);go_.classList.add("sh");setTimeout(()=>go_.classList.remove("sh"),400);gf.innerHTML=`${i<0?"⏰ Waktu habis!":"❌ Belum tepat."} Jawaban: <b>${c.a}</b>. ${c.x}`}
+ gf.style.display="block";gn.style.display="inline-block";gn.textContent=(g.r>=10||g.l<=0)?"Lihat Hasil ▶":"Lanjut ▶";hud()}
+function g50(){if(g.h||g.lock)return;g.h=true;g5.disabled=true;
+ [...go_.children].filter((e,j)=>g.cur.o[j]!==g.cur.a).sort(()=>Math.random()-.5).slice(0,2).forEach(e=>e.style.visibility="hidden")}
+function gEnd(){clearInterval(tm);gp.style.display="none";const s=g.sc,nb=s>(g.best||0);if(nb)g.best=s;
+ const rk=s>=200?"🏆 Master Peluang":s>=120?"🥇 Ahli Peluang":s>=60?"🥈 Pemain Hebat":"🥉 Terus Berlatih";
+ gz.style.display="block";gz.innerHTML=`<div class="fl"><span>🎲</span><span>🪙</span><span>🃏</span><span>⚽</span></div><h2 style="border:0">${g.l<=0?"Nyawa habis!":"Game selesai!"}</h2><div class="score">${s}</div><p><b>${rk}</b>${nb?" — 🎉 Rekor baru!":""}</p><p>Rekor tertinggi: ${g.best}</p><button class="btn p" onclick="gStart()">🔄 Main Lagi</button> <button class="btn g" onclick="go(3)">📘 Buka Materi</button>`}
+go(0);
+</script>
+</body>
+</html>
